@@ -42,6 +42,7 @@ export function useAdminAuth(): UseAdminAuthReturn {
           '/api/admin/auth/login',
           { email, password }
         )
+      
 
         setToken(access_token)
         setUser(authUser)

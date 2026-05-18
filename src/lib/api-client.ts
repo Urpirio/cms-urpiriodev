@@ -1,6 +1,6 @@
 import { getToken, removeToken, removeUser } from '@/lib/auth'
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? ''
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3002/'
 
 export async function apiFetch<T>(
   path: string,
@@ -20,7 +20,9 @@ export async function apiFetch<T>(
   const response = await fetch(`${BASE_URL}${path}`, {
     ...options,
     headers,
-  })
+  });
+
+  // console.log('API Request:', options.method ?? 'GET', path, 'Response:', response.status)
 
   if (response.status === 401) {
     removeToken()
